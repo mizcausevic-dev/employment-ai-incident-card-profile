@@ -1,0 +1,79 @@
+{
+  "incident_card_profile_version": "0.1",
+  "profile_id": "employment-ai-incident-card-v0.1",
+  "title": "Employment AI Incident Card (HR Tech)",
+  "purpose": "Profile of the AI Incident Card spec scoped to employment-AI consumer-harm events — EEOC charge filings, state civil-rights agency filings, NYC LL 144 audit-failure findings, ADA accommodation-denial complaints, IL 820 ILCS 42 violations, MD HB 1202 facial-recognition violations, OFCCP federal-contractor findings, and class-action plaintiff filings. Provides the severity / event_type / regulator-referral / outside-counsel-engagement taxonomy an employer's General Counsel + Chief People Officer + outside employment counsel expect when an AI employment tool is implicated.",
+  "applies_to": [
+    "private-employer",
+    "public-employer",
+    "federal-contractor",
+    "employment-agency",
+    "staffing-agency",
+    "platform-employer"
+  ],
+  "event_type_taxonomy": [
+    {"code": "ai-disparate-impact-pattern",            "description": "Pattern of AI-driven employment outcomes disproportionately disadvantaging a Title VII / ADA / ADEA / GINA protected class"},
+    {"code": "ai-individual-adverse-action-error",      "description": "Single AI-recommended adverse employment action subsequently overturned on human review or grievance"},
+    {"code": "ai-ada-accommodation-denial",             "description": "AI tool failed to honor a reasonable-accommodation request"},
+    {"code": "ai-nyc-ll-144-audit-failure",             "description": "NYC LL 144 annual bias audit found a four-fifths violation or otherwise failed to satisfy publication requirements"},
+    {"code": "ai-il-820-ilcs-42-violation",             "description": "Violation of IL Artificial Intelligence Video Interview Act consent / disclosure / demographic-reporting requirements"},
+    {"code": "ai-md-hb-1202-facial-recognition-violation","description": "Use of facial-recognition during pre-employment interview without written consent + waiver"},
+    {"code": "ai-co-sb-24-205-consequential-decision-violation","description": "Violation of CO SB 24-205 consequential-decision risk-management / impact-assessment requirements"},
+    {"code": "ai-ofccp-finding",                         "description": "OFCCP compliance evaluation finding implicating an AI system"},
+    {"code": "ai-eeoc-charge-filed",                     "description": "EEOC charge filed referencing an AI system"},
+    {"code": "ai-state-civil-rights-charge-filed",       "description": "State civil-rights agency (DFEH, DCR, IDHR, etc.) charge filed referencing an AI system"},
+    {"code": "ai-class-action-plaintiff-filing",         "description": "Class-action plaintiff filing referencing an AI system"},
+    {"code": "ai-third-party-vendor-control-failure",    "description": "Third-party AEDT vendor failed a contractual control"},
+    {"code": "ai-data-breach-with-ai-component",         "description": "Data breach where AI training data or model output is a component"}
+  ],
+  "severity_scale": [
+    {"code": "S1-low",        "description": "Single-candidate single-issue; remediated within 30 days; no regulator notification required"},
+    {"code": "S2-moderate",   "description": "Pattern affecting < 100 candidates OR single candidate with material economic impact (rescinded offer, lost wages); state civil-rights agency notification recommended"},
+    {"code": "S3-serious",    "description": "Pattern affecting 100-1000 candidates OR documented four-fifths violation OR NYC LL 144 audit failure OR ADA pattern; EEOC + state civil-rights agency notification REQUIRED"},
+    {"code": "S4-critical",   "description": "Pattern affecting > 1000 candidates OR cross-state pattern OR class-action filed OR DOJ Civil Rights Division engagement; multi-agency referral evaluation REQUIRED"}
+  ],
+  "regulator_referral_pathways": [
+    {"code": "eeoc-notification",                     "trigger": "S3-serious or higher", "destination": "Equal Employment Opportunity Commission"},
+    {"code": "state-civil-rights-agency-notification","trigger": "S2-moderate or higher", "destination": "Primary state of work-performance + states of candidate impact"},
+    {"code": "nyc-dcwp-notification",                 "trigger": "ai-nyc-ll-144-audit-failure event type", "destination": "NYC Department of Consumer and Worker Protection"},
+    {"code": "ofccp-notification",                    "trigger": "ai-ofccp-finding event type OR federal-contractor S3+", "destination": "OFCCP"},
+    {"code": "doj-civil-rights-referral",             "trigger": "S4-critical OR cross-state systemic pattern", "destination": "DOJ Civil Rights Division"},
+    {"code": "ada-rehabilitation-act-503-doj-referral","trigger": "Pattern of ai-ada-accommodation-denial events at federal contractor", "destination": "DOJ Civil Rights Division - Disability Rights Section"},
+    {"code": "ag-state-attorney-general-referral",   "trigger": "S3-serious or higher within a single state", "destination": "State Attorney General"}
+  ],
+  "required_fields": [
+    "incident_card_version",
+    "incident_id",
+    "discovered_at",
+    "reported_at",
+    "event_type",
+    "severity",
+    "affected_ai_system",
+    "affected_decision_card_ref",
+    "affected_candidate_count_estimate",
+    "states_of_impact",
+    "regulator_referral_evaluation",
+    "remediation_plan",
+    "signed_by_key_uri"
+  ],
+  "recommended_fields": [
+    "linked_audit_stream_event_ids",
+    "linked_bias_coverage_bundle_id",
+    "linked_nyc_ll_144_audit_id",
+    "outside_counsel_engagement",
+    "chief_people_officer_review_date",
+    "candidate_notice_template_id",
+    "consent_decree_evaluation",
+    "settlement_envelope_estimate",
+    "back-pay-exposure-estimate"
+  ],
+  "audit_stream_emission_conventions": {
+    "incident_filed_event_kind": "employment_ai_incident.filed",
+    "incident_remediated_event_kind": "employment_ai_incident.remediated",
+    "regulator_referral_event_kind": "employment_ai_incident.regulator_referred"
+  },
+  "signature": {
+    "required": true,
+    "algorithm": "ed25519"
+  }
+}

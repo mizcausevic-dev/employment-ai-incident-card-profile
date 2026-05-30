@@ -1,0 +1,43 @@
+{
+  "incident_card_version": "0.1",
+  "incident_id": "INC-MOMENTUMHR-2026-12-0011",
+  "discovered_at": "2026-12-12T09:30:00Z",
+  "reported_at": "2026-12-15T16:00:00Z",
+  "event_type": "ai-nyc-ll-144-audit-failure",
+  "severity": "S3-serious",
+  "affected_ai_system": {
+    "name": "VendorE HireAssess v2.x",
+    "ai_tool_card_url": "https://vendore.example/.well-known/ai-tool-cards/hireassess-2.x.json",
+    "model_version": "2.4.1",
+    "is_aedt_per_nyc_ll_144": true
+  },
+  "affected_decision_card_ref": "https://momentumhr.example/.well-known/decisions/MOMENTUMHR-DEC-2026-HRTECH-0021.json",
+  "affected_candidate_count_estimate": 287,
+  "states_of_impact": ["US-NY", "US-CT", "US-NJ"],
+  "narrative": "Aequitas Audit LLP's 2026 annual NYC LL 144 bias audit for VendorE HireAssess v2.x found a four-fifths violation: female candidates' selection-rate ratio of 0.71 in the senior-engineering cohort vs male candidates 40+ comparator. 287 female candidates were assessed across NY/CT/NJ over the 12-month audit window. The four-fifths violation implicates UGESP §1607.4(D) and Title VII §703(k). MomentumHR's NYC LL 144 publication is required by 2027-01-15; the bundle must include the remediation plan. EEOC notification filed. State civil-rights agency (NY DHR + CT CHRO + NJ DCR) notifications filed. OFCCP notification not yet filed pending federal-contractor-status determination by MomentumHR Legal.",
+  "linked_audit_stream_event_ids": [
+    "0190c3a1-0001-7000-8000-000000000001",
+    "0190c3a1-0002-7000-8000-000000000002"
+  ],
+  "linked_bias_coverage_bundle_id": "momentumhr-hireassess-2026q4-bias-coverage",
+  "linked_nyc_ll_144_audit_id": "aequitas-nyc-ll-144-audit-momentumhr-2026",
+  "regulator_referral_evaluation": [
+    {"pathway": "eeoc-notification",                     "status": "filed",                  "destination": "Equal Employment Opportunity Commission",                  "filed_at": "2026-12-16T11:00:00Z"},
+    {"pathway": "state-civil-rights-agency-notification","status": "filed",                  "destination": "NY State Division of Human Rights",                        "filed_at": "2026-12-16T11:05:00Z"},
+    {"pathway": "state-civil-rights-agency-notification","status": "filed",                  "destination": "CT Commission on Human Rights and Opportunities",          "filed_at": "2026-12-16T11:10:00Z"},
+    {"pathway": "state-civil-rights-agency-notification","status": "filed",                  "destination": "NJ Division on Civil Rights",                              "filed_at": "2026-12-16T11:15:00Z"},
+    {"pathway": "nyc-dcwp-notification",                 "status": "filed",                  "destination": "NYC Department of Consumer and Worker Protection",         "filed_at": "2026-12-16T11:20:00Z"},
+    {"pathway": "ofccp-notification",                    "status": "evaluation-pending",     "destination": "OFCCP",                                                    "reason": "MomentumHR Legal evaluating federal-contractor-status applicability for current contract year"},
+    {"pathway": "doj-civil-rights-referral",             "status": "evaluated-not-required", "destination": "DOJ Civil Rights Division",                                "reason": "S3-serious not S4-critical; no cross-state systemic class-action filing"},
+    {"pathway": "ag-state-attorney-general-referral",   "status": "evaluated-not-required", "destination": "State Attorneys General NY/CT/NJ",                          "reason": "State civil-rights agency notifications cover; AG retains parallel jurisdiction"}
+  ],
+  "remediation_plan": {
+    "immediate": ["VendorE HireAssess v2.x suspended for senior-engineering req-2026-1843 and similar reqs. Affected candidates routed to alternative human-only review process."],
+    "short_term": ["VendorE committed v2.5 remediation by Q1 2027 with documented four-fifths compliance for the senior-engineering cohort. MomentumHR back-tests independently before re-enabling."],
+    "long_term": ["Chief People Officer adds quarterly SEX + AGE + DISABILITY_STATUS cross-tab review to standing fair-employment-committee agenda through 2027 Q4. Updated NYC LL 144 publication to careers site with full remediation narrative."]
+  },
+  "chief_people_officer_review_date": "2026-12-14T16:00:00Z",
+  "outside_counsel_engagement": "NYC-based Seyfarth Shaw LLP retained 2026-12-13 for NYC DCWP + EEOC engagement",
+  "back-pay-exposure-estimate": "$0 — no rescinded offers; all 287 affected candidates have either advanced or declined for non-AI-driven reasons confirmed by human reviewer audit",
+  "signed_by_key_uri": "https://momentumhr.example/.well-known/keys/incident-card-signer.json#k-2026q4"
+}
